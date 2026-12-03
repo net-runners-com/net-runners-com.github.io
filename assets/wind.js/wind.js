@@ -3,11 +3,11 @@
 // 粒はマウスの速度を受け取って生まれ、空気抵抗で減速しながら、ゆっくり渦を巻く流れ場（curl ノイズ）に
 // 乗って流れる。前の位置から今の位置へ細い線を引き、寿命とともに薄くなる。粒がいないあいだは計算を止める。
 (function () {
-	if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	if (document.documentElement.classList.contains('lite') || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
 	const canvas = document.createElement('canvas');
 	canvas.setAttribute('aria-hidden', 'true');
-	canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40;mix-blend-mode:screen';
+	canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40';
 	document.body.appendChild(canvas);
 	const ctx = canvas.getContext('2d');
 

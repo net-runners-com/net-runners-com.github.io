@@ -3,26 +3,27 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="assets/favicon.png" />
 <title>NetRunners® — Full-Stack Development &amp; AI Consulting</title>
+<script>
+	// GPU で描けない環境（WebGL が使えない）では軽量モードにする
+	(function () { var ok = false; try { var c = document.createElement('canvas'); ok = !!(c.getContext('webgl') || c.getContext('experimental-webgl')); } catch (e) {} document.documentElement.classList.add(ok ? 'gl' : 'lite'); })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Urbanist:wght@300;400;500&family=Noto+Serif+JP:wght@400&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/site.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css" />
 <style>
+	html.lite .hero-copy { text-shadow: none; }
+	html.lite [data-reveal] { transform: none; transition: opacity .6s ease; }
 	.lang-switch button[aria-pressed="true"] { background: #fff; color: #0b0b0b; }
 	html[lang="ja"] .condensed { letter-spacing: 0; }
 	[hidden] { display: none !important; }
-	body { background: #0b0b0b; overflow-x: hidden; }
+	body { background: #0b0b0b; overflow-x: clip; }
 	[data-reveal] { opacity: 0; transform: translateY(40px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
 	[data-reveal].is-in { opacity: 1; transform: none; }
 	.hero-copy { text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 0 4px rgba(0,0,0,.6); }
-	.hero-photo {
-		-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 25%, #000 75%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 22%);
-		-webkit-mask-composite: source-in;
-		mask-image: linear-gradient(to right, transparent 0%, #000 25%, #000 75%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 22%);
-		mask-composite: intersect;
-	}
 	.hero-bg { background: radial-gradient(120% 90% at 55% 35%, #2a2a2a 0%, #161616 50%, #0b0b0b 100%); }
 	.hero-fade { background: linear-gradient(to bottom, rgba(11,11,11,0) 0%, #0b0b0b 100%); }
 	.outline-text { color: transparent; -webkit-text-stroke: 1.5px #fff; }
@@ -38,7 +39,7 @@
 <!-- HERO -->
 <section class="hero-bg relative z-[2] overflow-hidden">
 	<header class="relative z-20 flex items-center justify-between px-6 md:px-12 pt-7 text-[15px]">
-		<a href="#" class="font-medium">NetRunners®</a>
+		<a href="#" class="font-medium inline-flex items-center gap-2.5"><img src="assets/logo.png" alt="" width="20" height="35" class="h-8 w-auto" />NetRunners®</a>
 		<div class="flex items-center gap-5">
 			<a href="mailto:netrunners.business@gmail.com" class="hidden sm:block font-light hover:opacity-70 transition-opacity">netrunners.business@gmail.com</a>
 			<div class="lang-switch flex items-center gap-1 text-[13px] rounded-full border border-white/25 p-0.5" role="group" aria-label="Language">
@@ -51,8 +52,8 @@
 	<div class="relative h-[640px] md:h-[820px]">
 		<div class="hero-fade pointer-events-none absolute inset-x-0 bottom-0 h-40 md:h-56 z-[5]"></div>
 		<!-- portrait -->
-		<img id="hero-photo" src="assets/me.webp" alt="Portrait"
-			class="hero-photo absolute left-1/2 -translate-x-1/2 bottom-0 h-[92%] w-[min(100%,820px)] object-cover object-[50%_20%] grayscale contrast-125 z-0 transition-opacity duration-700" />
+		<img id="hero-photo" src="assets/me-hero.webp" alt="Portrait" decoding="async" fetchpriority="high"
+			class="absolute left-1/2 -translate-x-1/2 bottom-0 h-[92%] w-[min(100%,820px)] object-cover object-[50%_20%] z-0 transition-opacity duration-700" />
 		<div id="hero-particles" class="absolute inset-x-0 bottom-0 top-[8%] z-0"></div>
 
 		<!-- name -->
@@ -320,7 +321,7 @@
 <script>
 	// なめらかなスクロール。動きを減らす設定の人には使わない。
 	(function () {
-		if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		if (!window.Lenis || document.documentElement.classList.contains('lite') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 		const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
 		(function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
 		document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
@@ -335,5 +336,6 @@
 <script defer src="assets/me-sample.js?v=3"></script>
 <script defer src="assets/hero-particles.js?v=4"></script>
 <script defer src="assets/wind.js"></script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>
