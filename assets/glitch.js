@@ -22,26 +22,30 @@
 
 	// 砂嵐。小さいキャンバスに描いて引き伸ばす（横方向になめらかに伸びて、筋に見える）
 	const noise = document.createElement('canvas');
-	noise.width = 96; noise.height = 160;
+	noise.width = 240; noise.height = 300;
 	noise.setAttribute('aria-hidden', 'true');
-	noise.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:none;mix-blend-mode:screen';
+	noise.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:none';
 	box.insertBefore(noise, slices[SLICES - 1].nextSibling);
 	const nctx = noise.getContext('2d');
 	const img = nctx.createImageData(noise.width, noise.height);
 
+	// 暗い砂嵐。黒〜濃いグレーの細かい粒で全体を覆い、ところどころに横長の筋を入れる
 	function drawNoise(intensity) {
 		const d = img.data, w = noise.width, h = noise.height;
 		let y = 0;
 		while (y < h) {
-			const band = 1 + ((Math.random() * 4) | 0); // 1〜4 行の帯
-			const on = Math.random() < 0.55 * intensity;
-			const base = on ? 90 + Math.random() * 165 : 0;
+			const band = 1 + ((Math.random() * 3) | 0); // 1〜3 行の帯
+			const streak = Math.random() < 0.18 * intensity; // 少しだけ明るい横筋
+			const dark = Math.random() < 0.25; // 真っ黒に近い帯
 			for (let r = y; r < Math.min(h, y + band); r++) {
 				let x = 0;
 				while (x < w) {
-					const run = 2 + ((Math.random() * 18) | 0); // 横に長い粒
-					const v = on ? base * (0.35 + Math.random() * 0.65) : (Math.random() < 0.04 * intensity ? 200 : 0);
-					const a = v ? 255 : 0;
+					const run = 1 + ((Math.random() * (streak ? 14 : 5)) | 0); // 粒は短く、筋は長く
+					let v;
+					if (streak) v = 70 + Math.random() * 60;
+					else if (dark) v = Math.random() * 18;
+					else v = Math.random() * Math.random() * 75; // 暗い側に寄せた粒
+					const a = dark ? 245 : 200 + Math.random() * 55;
 					for (let c = x; c < Math.min(w, x + run); c++) { const o = (r * w + c) * 4; d[o] = d[o + 1] = d[o + 2] = v; d[o + 3] = a; }
 					x += run;
 				}
@@ -80,7 +84,7 @@
 			}
 			const k = Math.sin(p * Math.PI); // 出だしと終わりは弱く
 			drawNoise(0.6 + 0.4 * k);
-			noise.style.opacity = (0.35 + 0.45 * k * Math.random()).toFixed(2);
+			noise.style.opacity = (0.55 + 0.4 * k + Math.random() * 0.05).toFixed(2);
 			setSlices(Math.random() < 0.85);
 			photo.style.translate = `${((Math.random() - 0.5) * 8 * k).toFixed(1)}px 0`;
 			setTimeout(() => requestAnimationFrame(frame), 40); // 25fps くらいのガタつき
