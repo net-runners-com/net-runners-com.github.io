@@ -71,8 +71,7 @@
 		<div class="hero-fade pointer-events-none absolute inset-x-0 bottom-0 h-40 md:h-56 z-[5]"></div>
 		<!-- portrait -->
 		<img id="hero-photo" src="assets/me-hero.webp?v=e5f07f9c" alt="Portrait" decoding="async" fetchpriority="high"
-			class="absolute left-1/2 -translate-x-1/2 bottom-0 h-[92%] w-[min(100%,820px)] object-cover object-[50%_20%] z-0 transition-opacity duration-700" />
-		<div id="hero-particles" class="absolute inset-x-0 bottom-0 top-[8%] z-0"></div>
+			class="absolute left-1/2 -translate-x-1/2 bottom-0 h-[92%] w-[min(100%,820px)] object-cover object-[50%_20%] z-0" />
 
 		<!-- name -->
 		<h1 class="absolute inset-x-0 top-[24%] md:top-[30%] z-10 flex justify-between px-1 md:px-0 font-serif font-semibold leading-none select-none text-[10.6vw] md:text-[min(10vw,190px)]" data-speed="0.22">
@@ -337,9 +336,15 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script defer src="assets/motion.js?v=4dec366f"></script>
-<script defer src="assets/me-sample.js?v=99a86fc8"></script>
-<script defer src="assets/hero-particles.js?v=76f2634a"></script>
-<script defer src="assets/hero-2d.js?v=bf6fb907"></script>
+<script>
+	// 見出しや段落をスクロールで浮かび上がらせる
+	(function () {
+		const els = document.querySelectorAll('[data-reveal]');
+		if (location.hash === '#still' || !('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
+		const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+		els.forEach((el) => io.observe(el));
+	})();
+</script>
 <script defer src="assets/cursor.js?v=aee5908b"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
