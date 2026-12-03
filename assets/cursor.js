@@ -20,7 +20,11 @@
 	.nr-dot { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #d8ffa8; box-shadow: 0 0 8px rgba(179,236,91,1); }
 	.nr-hidden { opacity: 0; }
 	@keyframes nr-spin { to { transform: rotate(360deg); } }
-	@media (prefers-reduced-motion: reduce) { .nr-arc { animation: none; } }`;
+	@media (prefers-reduced-motion: reduce) { .nr-arc { animation: none; } }
+	/* GPU のない環境: 回る筋のぼかしを外し、光を 2 段にして毎フレームの描き直しを軽くする */
+	html.lite .nr-arc { filter: none; }
+	html.lite .nr-ring::before { box-shadow: 0 0 6px rgba(179,236,91,1), 0 0 16px rgba(179,236,91,.5), inset 0 0 6px rgba(179,236,91,.6); }
+	.nr-c { will-change: transform; contain: layout paint style; }`;
 	const style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
 
 	const ring = document.createElement('div'); ring.className = 'nr-c nr-ring nr-hidden';
