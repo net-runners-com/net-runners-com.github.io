@@ -1,5 +1,14 @@
 // ヒーローの写真を粒子で描く。読み込みで集まり、マウスを避け、スクロールで散る。
+// WebGL が使えない環境（html.lite）は hero-2d.js が描くので、ここでは three.js も読み込まない。
 (function () {
+	if (document.documentElement.classList.contains('lite')) return;
+	if (window.THREE) return initGL();
+	const s = document.createElement('script');
+	s.src = 'https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js';
+	s.onload = initGL;
+	document.head.appendChild(s);
+})();
+function initGL() {
 	const holder = document.getElementById('hero-particles');
 	const fallback = document.getElementById('hero-photo');
 	if (!holder || !window.THREE || !window.ME_SAMPLE) return;
@@ -174,7 +183,7 @@
 		requestAnimationFrame(tick);
 	}
 	start();
-})();
+}
 
 // 見出しや段落をスクロールで浮かび上がらせる
 (function () {

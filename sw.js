@@ -1,6 +1,6 @@
 // キャッシュ。HTML は毎回最新を取りにいく。同じサイトのファイルは URL に版（?v=）が付くので、URL が同じなら中身も同じ。
 // 入れるときはブラウザの控えを使わず、必ずサーバーから取り直す。
-const VERSION = 'nr-v7';
+const VERSION = 'nr-v8';
 const CDN = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', () => self.skipWaiting());
