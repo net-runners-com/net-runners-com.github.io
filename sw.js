@@ -1,5 +1,5 @@
 // キャッシュ。HTML は最新を取りにいき、取れなければ控えを出す。画像・スクリプト・フォントは控えを先に使う。
-const VERSION = 'nr-v1';
+const VERSION = 'nr-v2';
 const CORE = ['./', './index.html', './assets/site.css', './assets/hero-particles.js', './assets/me-sample.js', './assets/wind.js', './assets/me-hero.webp', './assets/logo.png'];
 const CDN = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
