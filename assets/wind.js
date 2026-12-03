@@ -3,15 +3,16 @@
 // 粒はマウスの速度を受け取って生まれ、空気抵抗で減速しながら、ゆっくり渦を巻く流れ場（curl ノイズ）に
 // 乗って流れる。前の位置から今の位置へ細い線を引き、寿命とともに薄くなる。粒がいないあいだは計算を止める。
 (function () {
-	if (document.documentElement.classList.contains('lite') || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
 	const canvas = document.createElement('canvas');
 	canvas.setAttribute('aria-hidden', 'true');
-	canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40';
+	canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40;display:none';
 	document.body.appendChild(canvas);
 	const ctx = canvas.getContext('2d');
 
-	const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+	// GPU で描けない環境では解像度を半分にして、塗る点の数を 1/4 にする
+	const DPR = document.documentElement.classList.contains('lite') ? 0.5 : Math.min(window.devicePixelRatio || 1, 1.5);
 	const MAX = 420; // 同時に存在できる粒の上限
 	const DRAG = 0.955; // 1 フレームごとの減速（空気抵抗）
 	const FLOW = 0.08; // 流れ場の強さ
@@ -67,7 +68,8 @@
 				const f = k / Math.max(1, n);
 				spawn(lastX + mvx * f, lastY + mvy * f, mvx, mvy);
 			}
-			if (n && !running) { running = true; requestAnimationFrame(step); }
+			// 風が出ているあいだだけキャンバスを置く（止まっているあいだは重ねない）
+			if (n && !running) { running = true; canvas.style.display = 'block'; requestAnimationFrame(step); }
 		}
 		lastX = x; lastY = y;
 	}, { passive: true });
@@ -103,6 +105,6 @@
 		}
 		if (count > 0) { tail = 30; requestAnimationFrame(step); }
 		else if (tail-- > 0) requestAnimationFrame(step); // 尾が消えきるまで少しだけ続ける
-		else { running = false; ctx.clearRect(0, 0, W, H); }
+		else { running = false; ctx.clearRect(0, 0, W, H); canvas.style.display = 'none'; }
 	}
 })();

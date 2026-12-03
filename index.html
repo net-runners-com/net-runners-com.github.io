@@ -62,7 +62,7 @@
 		<div id="hero-particles" class="absolute inset-x-0 bottom-0 top-[8%] z-0"></div>
 
 		<!-- name -->
-		<h1 class="absolute inset-x-0 top-[24%] md:top-[30%] z-10 flex justify-between px-1 md:px-0 font-serif font-semibold leading-none select-none text-[10.6vw] md:text-[min(10vw,190px)]">
+		<h1 class="absolute inset-x-0 top-[24%] md:top-[30%] z-10 flex justify-between px-1 md:px-0 font-serif font-semibold leading-none select-none text-[10.6vw] md:text-[min(10vw,190px)]" data-speed="0.22">
 			<span>N</span><span>E</span><span>T</span><span class="outline-text">R</span><span class="outline-text">U</span><span class="outline-text">N</span><span>N</span><span>E</span><span>R</span><span>S</span>
 		</h1>
 
@@ -103,7 +103,7 @@
 <section id="career" class="relative z-[1] px-6 md:px-12 pt-20">
 	<p class="text-[13px] text-white/80" data-i18n="t8">// Career</p>
 	<div class="mt-3 grid md:grid-cols-[1fr_300px] gap-8 items-end">
-		<h2 data-reveal class="font-serif uppercase condensed leading-[1.08] text-[56px] md:text-[140px] leading-none" data-i18n="t9">History</h2>
+		<h2 data-reveal class="font-serif uppercase condensed leading-[1.08] text-[56px] md:text-[140px] leading-none" data-i18n="t9" data-speed="0.1" data-skew>History</h2>
 		<p class="text-[12px] leading-snug text-white/70" data-i18n="t10">From full-stack web services and game development to AI consulting for real business work.</p>
 	</div>
 	<div class="mt-10 border-t border-white/15">
@@ -177,7 +177,7 @@
 <section id="services" class="relative z-[1] px-6 md:px-12 pt-20">
 	<p class="text-[13px] text-white/80" data-i18n="t23">// What I Do</p>
 	<div class="mt-3 grid md:grid-cols-[1fr_260px] gap-8 items-start">
-		<h2 data-reveal class="font-serif uppercase condensed leading-[1.08] text-[28px] md:text-[60px]" data-i18n="t24">Rewriting the World with Technology</h2>
+		<h2 data-reveal class="font-serif uppercase condensed leading-[1.08] text-[28px] md:text-[60px]" data-i18n="t24" data-skew>Rewriting the World with Technology</h2>
 	</div>
 
 	<div class="mt-10 border-t border-white/15">
@@ -227,14 +227,14 @@
 <!-- FEATURED WORK -->
 <section id="work" class="relative z-[1] px-6 md:px-12 pt-20 pb-16">
 	<p class="text-[13px] text-white/80" data-i18n="t37">// Featured Work</p>
-	<h2 data-reveal class="mt-2 font-serif uppercase condensed text-[56px] md:text-[140px] leading-none" data-i18n="t38">Works</h2>
+	<h2 data-reveal class="mt-2 font-serif uppercase condensed text-[56px] md:text-[140px] leading-none" data-i18n="t38" data-speed="0.1" data-skew>Works</h2>
 	<div class="mt-12 grid md:grid-cols-2 gap-x-8 gap-y-14">
 		<article data-reveal class="group cursor-pointer md:col-span-2">
 			<a href="works/opsleaf.html" class="block" aria-label="opsleaf">
 			<div class="relative aspect-[16/8] bg-[#141414] border border-white/10 overflow-hidden">
 				<div class="h-full flex flex-col">
 					<div class="flex items-center gap-1.5 px-3 h-7 bg-[#1c1c1c] border-b border-white/10 shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span></div>
-					<div class="flex-1 overflow-hidden"><img src="assets/works/opsleaf.webp" alt="opsleaf" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" /></div>
+					<div class="flex-1 overflow-hidden"><img src="assets/works/opsleaf.webp" alt="opsleaf" loading="lazy" decoding="async" data-drift class="w-full h-full object-cover object-top" /></div>
 				</div>
 			</div>
 			<div class="mt-5 flex items-start justify-between gap-6">
@@ -250,7 +250,7 @@
 		<article data-reveal class="group cursor-pointer ">
 			<a href="works/collectiveos.html" class="block" aria-label="CollectiveOS">
 			<div class="relative aspect-[16/10] bg-[#141414] border border-white/10 overflow-hidden">
-				<div class="absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle,#fff_1px,transparent_1.5px)] [background-size:10px_10px]"></div><p class="absolute left-6 bottom-4 font-serif text-[48px] md:text-[64px] leading-none text-white/80">CollectiveOS</p><img src="assets/works/collectiveos.webp" alt="CollectiveOS" loading="lazy" onerror="this.remove()" decoding="async" class="relative w-full h-full object-cover object-top" />
+				<div class="absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle,#fff_1px,transparent_1.5px)] [background-size:10px_10px]"></div><p class="absolute left-6 bottom-4 font-serif text-[48px] md:text-[64px] leading-none text-white/80">CollectiveOS</p><img src="assets/works/collectiveos.webp" alt="CollectiveOS" loading="lazy" onerror="this.remove()" decoding="async" data-drift class="relative w-full h-full object-cover object-top" />
 			</div>
 			<div class="mt-5 flex items-start justify-between gap-6">
 				<div>
@@ -283,7 +283,7 @@
 <!-- CONTACT -->
 <section id="contact" class="relative z-[1] px-6 md:px-12 pt-16 pb-12 border-t border-white/15">
 	<p class="text-[13px] text-white/80" data-i18n="t46">// Contact</p>
-	<h2 data-reveal class="mt-3 font-serif uppercase condensed leading-[1.02] text-[56px] md:text-[140px] leading-none" data-i18n="t47">Contact</h2>
+	<h2 data-reveal class="mt-3 font-serif uppercase condensed leading-[1.02] text-[56px] md:text-[140px] leading-none" data-i18n="t47" data-speed="0.1" data-skew>Contact</h2>
 	<a href="mailto:netrunners.business@gmail.com" class="mt-8 inline-flex items-center gap-3 bg-white text-ink rounded-full pl-1.5 pr-5 py-1.5 text-[15px] hover:opacity-90">
 		<span class="w-8 h-8 rounded-full bg-ink text-white grid place-items-center"><svg class="text-xs inline-block align-[-0.125em]" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
 		netrunners.business@gmail.com
@@ -323,20 +323,7 @@
 	})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script>
-	// なめらかなスクロール。動きを減らす設定の人には使わない。
-	(function () {
-		if (!window.Lenis || document.documentElement.classList.contains('lite') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-		const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
-		(function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
-		document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
-			const id = a.getAttribute('href');
-			if (id === '#') { e.preventDefault(); lenis.scrollTo(0); return; }
-			const el = document.querySelector(id);
-			if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -20 }); }
-		}));
-	})();
-</script>
+<script defer src="assets/motion.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script defer src="assets/me-sample.js?v=3"></script>
 <script defer src="assets/hero-particles.js?v=4"></script>
