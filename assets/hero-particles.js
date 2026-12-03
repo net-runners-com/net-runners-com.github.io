@@ -6,11 +6,11 @@
 
 	let renderer;
 	try {
-		renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+		renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'low-power' });
 	} catch (e) {
 		return; // WebGL が無ければ写真のまま
 	}
-	renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+	renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 	holder.appendChild(renderer.domElement);
 
 	const scene = new THREE.Scene();
@@ -154,7 +154,14 @@
 	// #still で、集まりきった状態をすぐ出す（確認用）
 	const still = location.hash === '#still';
 	if (still && fallback) fallback.style.transition = 'none';
-	(function tick() {
+	// ヒーローが見えているときだけ描く。画面外やタブが裏にあるときは止める
+	let visible = true, running = false;
+	const heroSection = holder.closest('section');
+	if (heroSection) new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) start(); }, { threshold: 0 }).observe(heroSection);
+	document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
+	function start() { if (!running) { running = true; requestAnimationFrame(tick); } }
+	function tick() {
+		if (!visible || document.hidden) { running = false; return; }
 		const t = clock.getElapsedTime();
 		uniforms.uTime.value = t;
 		// 集まる速さはフレーム数でなく時間で決める（画面の更新が遅い端末でも 2.8 秒で揃う）
@@ -165,7 +172,8 @@
 		uniforms.uScatter.value += (sc - uniforms.uScatter.value) * 0.08;
 		renderer.render(scene, camera);
 		requestAnimationFrame(tick);
-	})();
+	}
+	start();
 })();
 
 // 見出しや段落をスクロールで浮かび上がらせる
@@ -181,59 +189,4 @@
 		}
 	}, { threshold: 0.15 });
 	els.forEach((el) => io.observe(el));
-})();
-
-// 暗いセクションの背景にただよう粒
-(function () {
-	const holder = document.getElementById('dust');
-	if (!holder || !window.THREE) return;
-	let renderer;
-	try {
-		renderer = new THREE.WebGLRenderer({ alpha: true });
-	} catch (e) {
-		return;
-	}
-	renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-	holder.appendChild(renderer.domElement);
-	const scene = new THREE.Scene();
-	const camera = new THREE.PerspectiveCamera(60, 1, 1, 2000);
-	camera.position.z = 600;
-
-	const COUNT = 900;
-	const p = new Float32Array(COUNT * 3);
-	for (let i = 0; i < COUNT; i++) {
-		p[i * 3] = (Math.random() - 0.5) * 1600;
-		p[i * 3 + 1] = (Math.random() - 0.5) * 1600;
-		p[i * 3 + 2] = (Math.random() - 0.5) * 800;
-	}
-	const geo = new THREE.BufferGeometry();
-	geo.setAttribute('position', new THREE.BufferAttribute(p, 3));
-	const mat = new THREE.PointsMaterial({ color: 0xffffff, size: 2, transparent: true, opacity: 0.35, sizeAttenuation: true });
-	const pts = new THREE.Points(geo, mat);
-	scene.add(pts);
-
-	function resize() {
-		const w = window.innerWidth, h = window.innerHeight;
-		renderer.setSize(w, h);
-		camera.aspect = w / h;
-		camera.updateProjectionMatrix();
-	}
-	resize();
-	window.addEventListener('resize', resize);
-
-	let mx = 0, my = 0;
-	window.addEventListener('pointermove', (e) => {
-		mx = (e.clientX / window.innerWidth - 0.5) * 2;
-		my = (e.clientY / window.innerHeight - 0.5) * 2;
-	});
-	(function tick() {
-		pts.rotation.y += 0.0006;
-		pts.rotation.x += 0.0002;
-		camera.position.x += (mx * 60 - camera.position.x) * 0.03;
-		camera.position.y += (-my * 60 - camera.position.y) * 0.03;
-		pts.position.y = window.scrollY * 0.15;
-		camera.lookAt(scene.position);
-		renderer.render(scene, camera);
-		requestAnimationFrame(tick);
-	})();
 })();

@@ -4,18 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>opsleaf — NetRunners®</title>
-<script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Urbanist:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Urbanist:wght@300;400;500&family=Noto+Serif+JP:wght@400&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/site.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css" />
-<script>
-	tailwind.config = { theme: { extend: {
-		colors: { brand: '#9a9a9a', ink: '#0b0b0b' },
-		fontFamily: { serif: ['"Playfair Display"', '"Noto Serif JP"', 'Georgia', 'serif'], sans: ['Urbanist', '"Noto Sans JP"', 'system-ui', 'sans-serif'] }
-	} } };
-</script>
 <style>
 	body { background: #0b0b0b; }
 	html[lang="en"] .l-ja, html[lang="ja"] .l-en { display: none; }
@@ -29,7 +22,7 @@
 <header class="flex items-center justify-between px-6 md:px-12 pt-7 text-[15px]">
 	<a href="../index.html" class="font-medium">NetRunners®</a>
 	<div class="flex items-center gap-5">
-		<a href="../index.html#work" class="hidden sm:inline-flex items-center gap-2 font-light hover:opacity-70"><i class="fas fa-arrow-left text-[11px]"></i><span class="l-en">All works</span><span class="l-ja">制作物一覧</span></a>
+		<a href="../index.html#work" class="hidden sm:inline-flex items-center gap-2 font-light hover:opacity-70"><svg class="text-[11px] inline-block align-[-0.125em]" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="l-en">All works</span><span class="l-ja">制作物一覧</span></a>
 		<div class="lang-switch flex items-center gap-1 text-[13px] rounded-full border border-white/25 p-0.5" role="group" aria-label="Language">
 			<button type="button" data-lang="en" class="px-3 py-1 rounded-full">EN</button>
 			<button type="button" data-lang="ja" class="px-3 py-1 rounded-full">JA</button>
@@ -53,7 +46,7 @@
 		<div class="relative aspect-[4/3] md:aspect-[16/8] bg-[#141414] border border-white/10 overflow-hidden">
 			<div class="absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle,#fff_1px,transparent_1.5px)] [background-size:10px_10px]"></div>
 			<p class="absolute left-8 bottom-6 font-serif text-[64px] md:text-[110px] leading-none text-white/80">opsleaf</p>
-			<div class="relative h-full flex flex-col"><div class="flex items-center gap-1.5 px-3 h-8 bg-[#1c1c1c] border-b border-white/10 shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span></div><div class="flex-1 overflow-hidden"><img src="../assets/works/opsleaf.jpg" alt="opsleaf" onerror="this.remove()" class="relative w-full h-full object-cover object-top grayscale" /></div></div>
+			<div class="relative h-full flex flex-col"><div class="flex items-center gap-1.5 px-3 h-8 bg-[#1c1c1c] border-b border-white/10 shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span></div><div class="flex-1 overflow-hidden"><img src="../assets/works/opsleaf.webp" alt="opsleaf" onerror="this.remove()" decoding="async" class="relative w-full h-full object-cover object-top" /></div></div>
 		</div>
 	</section>
 
@@ -67,10 +60,11 @@
 
 	<a href="collectiveos.html" class="group mt-32 mb-16 block border-t border-white/15 pt-8">
 		<p class="text-[13px] text-white/50"><span class="l-en">Next project</span><span class="l-ja">次の制作物</span></p>
-		<p class="mt-2 font-serif text-[48px] md:text-[96px] leading-none flex items-center gap-6">CollectiveOS<i class="fas fa-arrow-right text-[28px] md:text-[40px] transition-transform group-hover:translate-x-2"></i></p>
+		<p class="mt-2 font-serif text-[48px] md:text-[96px] leading-none flex items-center gap-6">CollectiveOS<svg class="text-[28px] md:text-[40px] transition-transform group-hover:translate-x-2 inline-block align-[-0.125em]" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
 	</a>
 </main>
 
+<script defer src="../assets/wind.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 	(function () {
