@@ -1,248 +1,354 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hiroto — net-runners-com</title>
-<meta name="description" content="Tools for Orca, Claude and everyday work: Tube, Everything Viewer, BarnOwl and more.">
-<meta name="theme-color" content="#020703">
-<link rel="icon" href="assets/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;600&family=VT323&display=swap">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NetRunners® — Full-Stack Development &amp; AI Consulting</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Urbanist:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css" />
+<script>
+	tailwind.config = {
+		theme: {
+			extend: {
+				colors: { brand: '#9a9a9a', ink: '#0b0b0b' },
+				fontFamily: {
+					serif: ['"Playfair Display"', '"Noto Serif JP"', 'Georgia', 'serif'],
+					sans: ['Urbanist', '"Noto Sans JP"', 'system-ui', 'sans-serif']
+				}
+			}
+		}
+	};
+</script>
 <style>
-/* CRT terminal: ASCII owl and wordmark up top, then each group of work as `ls` output. */
-:root {
-  --bg: #020703; --fg: #9dffb5; --dim: #4a9a63; --faint: #10301b; --hi: #e2ffe9; --accent: #39ff7a;
-  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  --display: "VT323", var(--mono);
-  --body: "IBM Plex Mono", var(--mono);
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-html, body { background: var(--bg); }
-body {
-  margin: 0; color: var(--fg); font: 14px/1.6 var(--body);
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
-}
-body::after {
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5;
-  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0) 0 2px, rgb(0 0 0 / .22) 2px 3px);
-}
-a { color: inherit; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-#field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-main { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; }
-
-pre.logo { margin: 0; font-family: var(--mono); line-height: 1; letter-spacing: 0; white-space: pre; user-select: none; overflow: hidden; }
-.top {
-  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  padding-block: 18px; border-bottom: 1px dashed var(--faint); color: var(--dim); font-size: 13px;
-}
-.top img { vertical-align: -5px; margin-right: 4px; }
-.top a { text-decoration: none; }
-.top a:hover { color: var(--hi); }
-.hero { padding-block: 56px 40px; display: grid; justify-items: center; gap: 14px; text-align: center; }
-.hero pre.owl { color: var(--accent); font-size: min(8px, calc((100vw - 40px) / 28)); }
-.hero pre.word {
-  color: var(--fg); font-size: min(9px, calc((100vw - 40px) / 66));
-  text-shadow: 0 0 6px rgb(57 255 122 / .55), 0 0 18px rgb(57 255 122 / .25);
-}
-.tag { margin: 18px 0 0; font: 28px/1.1 var(--display); color: var(--accent); letter-spacing: .04em; }
-.cursor { animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.who { margin: 0; color: var(--dim); }
-.stats { margin: 0; }
-.group { padding-block: 28px; }
-.group h2 { margin: 0 0 10px; font: 24px/1 var(--display); color: var(--accent); font-weight: 400; }
-.group h2 span { color: var(--dim); }
-.row {
-  display: grid; grid-template-columns: 190px 1fr auto; gap: 6px 20px; align-items: baseline;
-  padding: 10px 8px; border-top: 1px dashed var(--faint); text-decoration: none;
-}
-.row:hover { background: rgb(57 255 122 / .07); }
-.row:hover .name::before { content: "> "; }
-.name { color: var(--hi); font-weight: 500; }
-.desc { opacity: .82; }
-.tags { color: var(--dim); font-size: 12px; white-space: nowrap; }
-footer { padding-block: 40px; color: var(--dim); border-top: 1px dashed var(--faint); font-size: 13px; }
-@media (max-width: 680px) {
-  .row { grid-template-columns: 1fr; }
-  .tags { white-space: normal; }
-}
-@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+	.lang-switch button[aria-pressed="true"] { background: #fff; color: #0b0b0b; }
+	html[lang="ja"] .condensed { letter-spacing: 0; }
+	[hidden] { display: none !important; }
+	body { background: #0b0b0b; overflow-x: hidden; }
+	[data-reveal] { opacity: 0; transform: translateY(40px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+	[data-reveal].is-in { opacity: 1; transform: none; }
+	#dust canvas { display: block; }
+	.hero-copy { text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 0 4px rgba(0,0,0,.6); }
+	.hero-photo {
+		-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 25%, #000 75%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 22%);
+		-webkit-mask-composite: source-in;
+		mask-image: linear-gradient(to right, transparent 0%, #000 25%, #000 75%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 22%);
+		mask-composite: intersect;
+	}
+	.hero-bg { background: radial-gradient(120% 90% at 55% 35%, #2a2a2a 0%, #161616 50%, #0b0b0b 100%); }
+	.hero-fade { background: linear-gradient(to bottom, rgba(11,11,11,0) 0%, #0b0b0b 100%); }
+	.outline-text { color: transparent; -webkit-text-stroke: 1.5px #fff; }
+	.outline-text-thin { color: transparent; -webkit-text-stroke: 1px #fff; }
+	.condensed { font-stretch: condensed; letter-spacing: -0.02em; }
+	.big-num { font-family: 'Urbanist', sans-serif; font-weight: 300; line-height: 0.8; }
+	.clip-num { overflow: hidden; height: 0.62em; }
+	.polaroid { background: #f5f5f5; padding: 10px 10px 34px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
 </style>
 </head>
-<body>
-<canvas id="field" aria-hidden="true"></canvas>
-<main>
-  <header class="top">
-    <span><img src="assets/logo.png" alt="" width="14" height="24">netrunners@root:~$ whoami</span>
-    <a href="https://github.com/net-runners-com">github.com/net-runners-com</a>
-  </header>
-  <section class="hero">
-    <pre class="logo owl" aria-hidden="true"></pre>
-    <pre class="logo word" aria-label="NETRUNNERS">NETRUNNERS</pre>
-    <p class="tag">&gt; tools that keep you in the flow<span class="cursor">_</span></p>
-    <p class="who">Hiroto · full-stack developer · AI consulting · Japan</p>
-    <p class="stats">[ 50+ public repos ] [ 2 Orca plugins ] [ 11 languages in Tube ]</p>
-  </section>
-  <div id="list"></div>
-  <footer>© 2026 Hiroto · net-runners-com · all open source</footer>
-</main>
+<body class="font-sans text-white antialiased">
+<div id="dust" class="fixed inset-0 pointer-events-none z-0"></div>
+
+<!-- HERO -->
+<section class="hero-bg relative z-[2] overflow-hidden">
+	<header class="relative z-20 flex items-center justify-between px-6 md:px-12 pt-7 text-[15px]">
+		<a href="#" class="font-medium">NetRunners®</a>
+		<div class="flex items-center gap-5">
+			<a href="mailto:netrunners.business@gmail.com" class="hidden sm:block font-light hover:opacity-70 transition-opacity">netrunners.business@gmail.com</a>
+			<div class="lang-switch flex items-center gap-1 text-[13px] rounded-full border border-white/25 p-0.5" role="group" aria-label="Language">
+				<button type="button" data-lang="en" class="px-3 py-1 rounded-full">EN</button>
+				<button type="button" data-lang="ja" class="px-3 py-1 rounded-full">JA</button>
+			</div>
+		</div>
+	</header>
+
+	<div class="relative h-[640px] md:h-[820px]">
+		<div class="hero-fade pointer-events-none absolute inset-x-0 bottom-0 h-40 md:h-56 z-[5]"></div>
+		<!-- portrait -->
+		<img id="hero-photo" src="assets/me.jpg" alt="Portrait"
+			class="hero-photo absolute left-1/2 -translate-x-1/2 bottom-0 h-[92%] w-[min(100%,820px)] object-cover object-[50%_20%] grayscale contrast-125 z-0 transition-opacity duration-700" />
+		<div id="hero-particles" class="absolute inset-x-0 bottom-0 top-[8%] z-0"></div>
+
+		<!-- name -->
+		<h1 class="absolute inset-x-0 top-[24%] md:top-[30%] z-10 flex justify-between px-1 md:px-0 font-serif font-semibold leading-none select-none text-[10.6vw] md:text-[min(10vw,190px)]">
+			<span>N</span><span>E</span><span>T</span><span class="outline-text">R</span><span class="outline-text">U</span><span class="outline-text">N</span><span>N</span><span>E</span><span>R</span><span>S</span>
+		</h1>
+
+		<div class="absolute z-10 left-6 md:left-12 bottom-[92px] md:bottom-[100px]">
+			<p class="hero-copy font-serif text-[34px] md:text-[54px] leading-[1.1] whitespace-nowrap" data-i18n="t0">Limitless, for Everyone.</p>
+		</div>
+
+		<div class="absolute z-10 left-6 md:left-auto md:right-12 bottom-8 md:bottom-[80px]">
+			<a href="#work" class="inline-flex items-center gap-3 bg-white text-ink rounded-full pl-1.5 pr-5 py-1.5 text-[15px]">
+				<span class="w-8 h-8 rounded-full bg-ink text-white grid place-items-center"><i class="fas fa-arrow-right text-xs"></i></span>
+				<span data-i18n="t2">See My Work</span>
+			</a>
+		</div>
+	</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="relative z-[1] px-6 md:px-12 pt-16 md:pt-20 pb-10">
+	<h2 data-reveal class="font-serif font-semibold uppercase condensed text-left md:text-center leading-[0.95] text-[11vw] md:text-[112px]">
+		<span>Crafting</span> <span class="text-brand">Tools</span>
+	</h2>
+	<div class="relative">
+		<h2 data-reveal class="font-serif font-semibold uppercase condensed leading-[0.95] text-[11vw] md:text-[112px] relative z-10 md:whitespace-nowrap">
+			<span class="text-brand">That</span> Help Pe<span class="outline-text-thin">ople</span>
+		</h2>
+	</div>
+
+	<div class="mt-8 md:mt-12 max-w-[430px] space-y-4 text-[14px] leading-[1.35] text-white/80 text-justify font-light">
+		<p data-i18n="t3">This is NetRunners—full-stack development and AI consulting. I started out writing games in C++ and C#, moved into web services with PHP, Laravel and Vue, and now build AI into business tools—covering database design, APIs, front end and server operations on my own.</p>
+	</div>
+
+	<div class="mt-14 max-w-[720px]">
+		<p class="text-[32px] md:text-[40px] leading-[1.15] font-medium" data-i18n="t5">Purpose-Driven Design</p>
+	</div>
+</section>
+
+<!-- CAREER -->
+<section id="career" class="relative z-[1] px-6 md:px-12 pt-20">
+	<p class="text-[13px] text-white/80" data-i18n="t8">// Career</p>
+	<div class="mt-3 grid md:grid-cols-[1fr_300px] gap-8 items-end">
+		<h2 data-reveal class="font-serif uppercase condensed leading-[1.08] text-[56px] md:text-[140px] leading-none" data-i18n="t9">History</h2>
+		<p class="text-[12px] leading-snug text-white/70" data-i18n="t10">From full-stack web services and game development to AI consulting for real business work.</p>
+	</div>
+	<div class="mt-10 border-t border-white/15">
+		<div data-reveal class="grid grid-cols-[64px_1fr] md:grid-cols-[180px_1fr_1.2fr_auto] gap-x-6 gap-y-2 items-baseline border-b border-white/15 py-7">
+			<span class="text-[13px] text-white/50">01</span>
+			<p class="font-serif text-[22px] md:text-[30px]" data-i18n="h1y">2022.05 — 2022.10</p>
+			<div class="col-start-2 md:col-start-auto">
+				<p class="text-[16px] md:text-[18px]" data-i18n="h1r">Game Developer</p>
+				<p class="text-[13px] text-white/50" data-i18n="h1o">Mobile puzzle-action game</p>
+			</div>
+			<p class="col-start-2 md:col-start-auto text-[13px] text-white/60 leading-snug max-w-[440px]" data-i18n="h1t">Built the inventory system and UI, plus graphical character-status screens, for a pull-and-release battle game in Unity / C#. Also refactored existing code and handled testing.</p>
+		</div>
+		<div data-reveal class="grid grid-cols-[64px_1fr] md:grid-cols-[180px_1fr_1.2fr_auto] gap-x-6 gap-y-2 items-baseline border-b border-white/15 py-7">
+			<span class="text-[13px] text-white/50">02</span>
+			<p class="font-serif text-[22px] md:text-[30px]" data-i18n="h2y">2023.04 — 2023.06</p>
+			<div class="col-start-2 md:col-start-auto">
+				<p class="text-[16px] md:text-[18px]" data-i18n="h2r">Full-Stack Developer</p>
+				<p class="text-[13px] text-white/50" data-i18n="h2o">Short-voice-message social service</p>
+			</div>
+			<p class="col-start-2 md:col-start-auto text-[13px] text-white/60 leading-snug max-w-[440px]" data-i18n="h2t">Designed and built user-authentication APIs, secure file handling with AWS S3 signed URLs, data APIs and database tables in PHP and MySQL.</p>
+		</div>
+		<div data-reveal class="grid grid-cols-[64px_1fr] md:grid-cols-[180px_1fr_1.2fr_auto] gap-x-6 gap-y-2 items-baseline border-b border-white/15 py-7">
+			<span class="text-[13px] text-white/50">03</span>
+			<p class="font-serif text-[22px] md:text-[30px]" data-i18n="h3y">2023.06 — 2023.09</p>
+			<div class="col-start-2 md:col-start-auto">
+				<p class="text-[16px] md:text-[18px]" data-i18n="h3r">Full-Stack Developer</p>
+				<p class="text-[13px] text-white/50" data-i18n="h3o">Admin panel &amp; API replacement</p>
+			</div>
+			<p class="col-start-2 md:col-start-auto text-[13px] text-white/60 leading-snug max-w-[440px]" data-i18n="h3t">Migrated a PHP 5 system to PHP 8 and Laravel, redesigning and rebuilding every admin screen and the whole API, including tables and tests.</p>
+		</div>
+		<div data-reveal class="grid grid-cols-[64px_1fr] md:grid-cols-[180px_1fr_1.2fr_auto] gap-x-6 gap-y-2 items-baseline border-b border-white/15 py-7">
+			<span class="text-[13px] text-white/50">04</span>
+			<p class="font-serif text-[22px] md:text-[30px]" data-i18n="h4y">2023.09 — 2025.03</p>
+			<div class="col-start-2 md:col-start-auto">
+				<p class="text-[16px] md:text-[18px]" data-i18n="h4r">Full-Stack Developer</p>
+				<p class="text-[13px] text-white/50" data-i18n="h4o">Real-time voice social service</p>
+			</div>
+			<p class="col-start-2 md:col-start-auto text-[13px] text-white/60 leading-snug max-w-[440px]" data-i18n="h4t">Built new features front to back with FuelPHP and ran the servers on IDCF Cloud—character-set migration, bulk updates of all user data, and tracking down performance bottlenecks.</p>
+		</div>
+		<div data-reveal class="grid grid-cols-[64px_1fr] md:grid-cols-[180px_1fr_1.2fr_auto] gap-x-6 gap-y-2 items-baseline border-b border-white/15 py-7">
+			<span class="text-[13px] text-white/50">05</span>
+			<p class="font-serif text-[22px] md:text-[30px]" data-i18n="h5y">2025.04 — 2025.11</p>
+			<div class="col-start-2 md:col-start-auto">
+				<p class="text-[16px] md:text-[18px]" data-i18n="h5r">Lead Developer</p>
+				<p class="text-[13px] text-white/50" data-i18n="h5o">Local RAG chatbot for internal documents</p>
+			</div>
+			<p class="col-start-2 md:col-start-auto text-[13px] text-white/60 leading-snug max-w-[440px]" data-i18n="h5t">Led a small team building an on-premise RAG chatbot with Ollama and a vector database—DB design, search and answer APIs, and the chat UI, full stack.</p>
+		</div>
+		<div data-reveal class="grid grid-cols-[64px_1fr] md:grid-cols-[180px_1fr_1.2fr_auto] gap-x-6 gap-y-2 items-baseline border-b border-white/15 py-7">
+			<span class="text-[13px] text-white/50">06</span>
+			<p class="font-serif text-[22px] md:text-[30px]" data-i18n="h6y">2025.12 — 2026.01</p>
+			<div class="col-start-2 md:col-start-auto">
+				<p class="text-[16px] md:text-[18px]" data-i18n="h6r">Web Developer</p>
+				<p class="text-[13px] text-white/50" data-i18n="h6o">Corporate website, CMS &amp; WordPress</p>
+			</div>
+			<p class="col-start-2 md:col-start-auto text-[13px] text-white/60 leading-snug max-w-[440px]" data-i18n="h6t">Built a corporate website and CMS with AI-driven development using Claude Code, and took over a WordPress site—setting up a staging environment it never had.</p>
+		</div>
+		<div data-reveal class="grid grid-cols-[64px_1fr] md:grid-cols-[180px_1fr_1.2fr_auto] gap-x-6 gap-y-2 items-baseline border-b border-white/15 py-7">
+			<span class="text-[13px] text-white/50">07</span>
+			<p class="font-serif text-[22px] md:text-[30px]" data-i18n="h9y">2026.02 — Now</p>
+			<div class="col-start-2 md:col-start-auto">
+				<p class="text-[16px] md:text-[18px]" data-i18n="h9r">AI Consultant / FDE</p>
+				<p class="text-[13px] text-white/50" data-i18n="h9o">Generative-AI adoption for multiple client companies</p>
+			</div>
+			<p class="col-start-2 md:col-start-auto text-[13px] text-white/60 leading-snug max-w-[440px]" data-i18n="h9t">Embedded with client teams as a Forward Deployed Engineer: mapping workflows, building in-house tools with Claude Code, automating with MCP, regular AI consulting and AI seminars. Projects include a social media automation tool and a check-in system for a 300-attendee event.</p>
+		</div>
+	</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="relative z-[1] px-6 md:px-12 pt-20">
+	<p class="text-[13px] text-white/80" data-i18n="t23">// What I Do</p>
+	<div class="mt-3 grid md:grid-cols-[1fr_260px] gap-8 items-start">
+		<h2 data-reveal class="font-serif uppercase condensed leading-[1.08] text-[28px] md:text-[60px]" data-i18n="t24">Rewriting the World with Technology</h2>
+	</div>
+
+	<div class="mt-10 border-t border-white/15">
+		<div class="grid grid-cols-[76px_1fr_auto] md:grid-cols-[400px_1fr_auto] gap-4 items-start border-b border-white/15 py-6">
+			<span class="big-num text-[72px] md:text-[190px]">01</span>
+			<div class="pt-3">
+				<h3 class="font-serif uppercase text-[17px] md:text-[26px]" data-i18n="t26">Full-Stack Development</h3>
+				<p class="mt-4 text-[12px] md:text-[13px] text-white/60 max-w-[360px] leading-snug" data-i18n="t27">Web services built end to end: database design, APIs, responsive front ends, and the servers they run on—PHP, Laravel, TypeScript, Vue, MySQL, PostgreSQL, Docker and Cloudflare.</p>
+			</div>
+			<span class="mt-3 w-7 h-7 rounded-full border border-white/40 grid place-items-center text-[10px]"><i class="fas fa-arrow-right"></i></span>
+		</div>
+		<div class="group grid grid-cols-[76px_1fr_auto] md:grid-cols-[400px_1fr_auto] gap-4 items-end border-b border-white/15 pt-6">
+			<span class="big-num clip-num text-[72px] md:text-[190px] block">02</span>
+			<div class="pb-1">
+				<h3 class="font-serif uppercase text-[17px] md:text-[26px]" data-i18n="t28">AI Consulting</h3>
+				<p class="text-[12px] text-white/50 max-h-0 overflow-hidden group-hover:max-h-20 transition-all duration-500" data-i18n="t29">Roadmaps, workshops and hands-on support that take a team from trying ChatGPT to AI built into daily operations.</p>
+			</div>
+			<span class="mb-2 w-7 h-7 rounded-full border border-white/40 grid place-items-center text-[10px] -rotate-45 group-hover:rotate-0 transition-transform"><i class="fas fa-arrow-right"></i></span>
+		</div>
+		<div class="group grid grid-cols-[76px_1fr_auto] md:grid-cols-[400px_1fr_auto] gap-4 items-end border-b border-white/15 pt-6">
+			<span class="big-num clip-num text-[72px] md:text-[190px] block">03</span>
+			<div class="pb-1">
+				<h3 class="font-serif uppercase text-[17px] md:text-[26px]" data-i18n="t30">AI Tools &amp; Agents</h3>
+				<p class="text-[12px] text-white/50 max-h-0 overflow-hidden group-hover:max-h-20 transition-all duration-500" data-i18n="t31">AI features, agents and MCP servers—from on-premise LLMs with Ollama to Claude-based automations—with the guardrails that keep them safe.</p>
+			</div>
+			<span class="mb-2 w-7 h-7 rounded-full border border-white/40 grid place-items-center text-[10px] -rotate-45 group-hover:rotate-0 transition-transform"><i class="fas fa-arrow-right"></i></span>
+		</div>
+		<div class="group grid grid-cols-[76px_1fr_auto] md:grid-cols-[400px_1fr_auto] gap-4 items-end border-b border-white/15 pt-6">
+			<span class="big-num clip-num text-[72px] md:text-[190px] block">04</span>
+			<div class="pb-1">
+				<h3 class="font-serif uppercase text-[17px] md:text-[26px]" data-i18n="t32">Business Systems</h3>
+				<p class="text-[12px] text-white/50 max-h-0 overflow-hidden group-hover:max-h-20 transition-all duration-500" data-i18n="t33">Back-office apps for invoices, contracts, accounting and payroll—built around how a small company actually runs.</p>
+			</div>
+			<span class="mb-2 w-7 h-7 rounded-full border border-white/40 grid place-items-center text-[10px] -rotate-45 group-hover:rotate-0 transition-transform"><i class="fas fa-arrow-right"></i></span>
+		</div>
+		<div class="group grid grid-cols-[76px_1fr_auto] md:grid-cols-[400px_1fr_auto] gap-4 items-end border-b border-white/15 pt-6">
+			<span class="big-num clip-num text-[72px] md:text-[190px] block">05</span>
+			<div class="pb-1">
+				<h3 class="font-serif uppercase text-[17px] md:text-[26px]" data-i18n="s1">Security Testing</h3>
+				<p class="text-[12px] text-white/50 max-h-0 overflow-hidden group-hover:max-h-20 transition-all duration-500" data-i18n="s2">Penetration testing and vulnerability assessments for web services, AI-assisted security automation, and hands-on practice on Hack The Box.</p>
+			</div>
+			<span class="mb-2 w-7 h-7 rounded-full border border-white/40 grid place-items-center text-[10px] -rotate-45 group-hover:rotate-0 transition-transform"><i class="fas fa-arrow-right"></i></span>
+		</div>
+	</div>
+</section>
+
+<!-- FEATURED WORK -->
+<section id="work" class="relative z-[1] px-6 md:px-12 pt-20 pb-16">
+	<p class="text-[13px] text-white/80" data-i18n="t37">// Featured Work</p>
+	<h2 data-reveal class="mt-2 font-serif uppercase condensed text-[56px] md:text-[140px] leading-none" data-i18n="t38">Works</h2>
+	<div class="mt-12 grid md:grid-cols-2 gap-x-8 gap-y-14">
+		<article data-reveal class="group cursor-pointer md:col-span-2">
+			<a href="works/opsleaf.html" class="block" aria-label="opsleaf">
+			<div class="relative aspect-[16/8] bg-[#141414] border border-white/10 overflow-hidden">
+				<div class="h-full flex flex-col">
+					<div class="flex items-center gap-1.5 px-3 h-7 bg-[#1c1c1c] border-b border-white/10 shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span></div>
+					<div class="flex-1 overflow-hidden"><img src="assets/works/opsleaf.jpg" alt="opsleaf" loading="lazy" class="w-full h-full object-cover object-top grayscale transition-transform duration-700 group-hover:scale-[1.03]" /></div>
+				</div>
+			</div>
+			<div class="mt-5 flex items-start justify-between gap-6">
+				<div>
+					<p class="text-[11px] tracking-widest uppercase text-white/50" data-i18n="w1k">Self-hosted Business System</p>
+					<h3 class="mt-1 font-serif text-[30px] md:text-[40px] leading-none">opsleaf</h3>
+				</div>
+				<span class="mt-2 w-8 h-8 shrink-0 rounded-full border border-white/40 grid place-items-center text-[11px] transition-transform group-hover:-rotate-45"><i class="fas fa-arrow-right"></i></span>
+			</div>
+			<p class="mt-3 text-[13px] text-white/60 leading-snug max-w-[560px]" data-i18n="w1d">A self-hosted system that manages everything in a company—projects, invoices, e-signed contracts, expenses, accounting, payroll, business cards and mail.</p>
+					</a>
+		</article>
+		<article data-reveal class="group cursor-pointer ">
+			<a href="works/collectiveos.html" class="block" aria-label="CollectiveOS">
+			<div class="relative aspect-[16/10] bg-[#141414] border border-white/10 overflow-hidden">
+				<div class="absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle,#fff_1px,transparent_1.5px)] [background-size:10px_10px]"></div><p class="absolute left-6 bottom-4 font-serif text-[48px] md:text-[64px] leading-none text-white/80">CollectiveOS</p><img src="assets/works/collectiveos.jpg" alt="CollectiveOS" loading="lazy" onerror="this.remove()" class="relative w-full h-full object-cover object-top grayscale transition-transform duration-700 group-hover:scale-[1.03]" />
+			</div>
+			<div class="mt-5 flex items-start justify-between gap-6">
+				<div>
+					<p class="text-[11px] tracking-widest uppercase text-white/50" data-i18n="w2k">AI Governance Platform</p>
+					<h3 class="mt-1 font-serif text-[30px] md:text-[40px] leading-none">CollectiveOS</h3>
+				</div>
+				<span class="mt-2 w-8 h-8 shrink-0 rounded-full border border-white/40 grid place-items-center text-[11px] transition-transform group-hover:-rotate-45"><i class="fas fa-arrow-right"></i></span>
+			</div>
+			<p class="mt-3 text-[13px] text-white/60 leading-snug max-w-[560px]" data-i18n="w2d">One place to standardize the AI, skills and plugins a company uses—every request passes through an inspection gateway, so teams get Claude Code with compliance built in.</p>
+					</a>
+		</article>
+		<article data-reveal class="group cursor-pointer ">
+			<a href="works/plugins.html" class="block" aria-label="Plugins">
+			<div class="relative aspect-[16/10] bg-[#141414] border border-white/10 overflow-hidden">
+				<div class="absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle,#fff_1px,transparent_1.5px)] [background-size:10px_10px]"></div><p class="absolute left-6 bottom-4 font-serif text-[48px] md:text-[64px] leading-none text-white/80">Plugins</p><img src="assets/works/plugins.jpg" alt="Plugins" loading="lazy" onerror="this.remove()" class="relative w-full h-full object-cover object-top grayscale transition-transform duration-700 group-hover:scale-[1.03]" />
+			</div>
+			<div class="mt-5 flex items-start justify-between gap-6">
+				<div>
+					<p class="text-[11px] tracking-widest uppercase text-white/50" data-i18n="w4k">Orca Plugins</p>
+					<h3 class="mt-1 font-serif text-[30px] md:text-[40px] leading-none">Plugins</h3>
+				</div>
+				<span class="mt-2 w-8 h-8 shrink-0 rounded-full border border-white/40 grid place-items-center text-[11px] transition-transform group-hover:-rotate-45"><i class="fas fa-arrow-right"></i></span>
+			</div>
+			<p class="mt-3 text-[13px] text-white/60 leading-snug max-w-[560px]" data-i18n="w4d">Plugins for Orca, the workspace for coding agents: a developer workbench, YouTube in the sidebar, a viewer for any file, container management, a Mac monitor and a theme.</p>
+					</a>
+		</article>
+	</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="relative z-[1] px-6 md:px-12 pt-16 pb-12 border-t border-white/15">
+	<p class="text-[13px] text-white/80" data-i18n="t46">// Contact</p>
+	<h2 data-reveal class="mt-3 font-serif uppercase condensed leading-[1.02] text-[56px] md:text-[140px] leading-none" data-i18n="t47">Contact</h2>
+	<a href="mailto:netrunners.business@gmail.com" class="mt-8 inline-flex items-center gap-3 bg-white text-ink rounded-full pl-1.5 pr-5 py-1.5 text-[15px] hover:opacity-90">
+		<span class="w-8 h-8 rounded-full bg-ink text-white grid place-items-center"><i class="fas fa-envelope text-xs"></i></span>
+		netrunners.business@gmail.com
+	</a>
+	<div class="mt-6 flex flex-wrap gap-3 text-[14px]">
+		<a href="https://github.com/net-runners-com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-2 hover:bg-white hover:text-ink transition-colors"><i class="fab fa-github"></i> GitHub</a>
+		<a href="https://labs.hackthebox.com/achievement/machine/4125978/975" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-2 hover:bg-white hover:text-ink transition-colors"><i class="fas fa-cube"></i> Hack The Box</a>
+	</div>
+	<div class="mt-16 flex flex-wrap items-center justify-between gap-4 text-[12px] text-white/40">
+		<span>© 2026 NetRunners</span>
+		<a href="#" class="hover:text-white" data-i18n="t48">Back to top ↑</a>
+	</div>
+</section>
 
 <script>
-const GH = 'https://github.com/net-runners-com/'
-const GROUPS = [
-  { id: 'orca', dir: '~/orca-plugins' },
-  { id: 'ai', dir: '~/ai' },
-  { id: 'web', dir: '~/web' },
-  { id: 'make', dir: '~/make' },
-  { id: 'ach', dir: '~/achievements' },
-]
-const WORK = [
-  ['orca', 'Tube', 'tube', "YouTube in Orca's right sidebar: videos, Shorts, live chat, captions, picture-in-picture and a Lofi mode.", 'Orca plugin · TypeScript'],
-  ['orca', 'Everything Viewer', 'everything-viewer', "A read-only viewer for files Orca can't open on its own: legacy Office, Blender scenes, JSON and YAML as trees.", 'Orca plugin'],
-  ['ai', 'BarnOwl', 'BarnOwl-kit', 'A fast, OpenAI-compatible local server for Claude and Codex. Point Cursor, Aider or any SDK at it.', 'Node.js · OpenAI API'],
-  ['ai', 'claudedoc', 'claude-doc', 'A Claude Code health check: wasted tokens, trial-and-error loops and unused MCP servers, all found locally.', 'Rust · CLI'],
-  ['ai', 'claude-note', 'claude-note', 'Turns a day of Claude Code work into a written note, straight from its logs. No API key.', 'Claude Code plugin'],
-  ['ai', 'Gahoole', 'gahoole', 'A local AI assistant that reads and writes your files, with a Claude Code-shaped lifecycle and hooks.', 'TypeScript · Agent'],
-  ['web', 'OpenMEO', 'openmeo', "AI replies, posts and analytics for Google Business Profile, on Cloudflare's free tier.", 'Cloudflare · AI'],
-  ['web', 'mailamb', 'mailamb', "AI drafts replies for a team's shared inbox; people review and send.", 'Workers AI · Thunderbird'],
-  ['web', 'ControlBoard', 'ControlBoard', 'A full admin panel for Astro + Cloudflare Pages sites, added in one line.', 'Astro · Cloudflare Pages'],
-  ['web', 'open-line-reply', 'open-line-reply', "A zero-dependency framework for LINE reply messages, which don't use up the free quota.", 'LINE · TypeScript'],
-  ['make', 'SlideGen', 'SlideGen', 'Slides laid out in code and decorated by image generation. Edit on the canvas, export PNG and PDF.', 'React · Fabric.js'],
-  ['make', 'doc-builder', 'doc-builder', 'Write proposals and terms in YAML, test them like code, then build Markdown and PDF.', 'TypeScript · Docs as code'],
-  ['make', 'line-stamp', 'line-stamp', 'Makes LINE animated stickers from images or clips, validates them and packs the upload ZIP.', 'CLI · ffmpeg'],
-  ['make', 'APNG Sticker Studio', 'linestamp', 'Animated stickers in the browser, in a single HTML file with no libraries.', 'HTML · Canvas'],
-  ['make', 'imagin', 'imagin', 'Height, normal and heat maps from one image to measure a style, plus procedural shaders.', 'Python · Image analysis'],
-  ['ach', 'BlockSynergy pwned', 'https://labs.hackthebox.com/achievement/machine/4125978/975', 'Pwned the BlockSynergy machine on Hack The Box, finishing at rank #1583 and earning 1,365 XP.', 'Hack The Box · Oct 27, 2026'],
-].map(([g, name, repo, desc, tags]) => ({ g, name, url: repo.startsWith('https://') ? repo : GH + repo, desc, tags }))
-
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
-document.getElementById('list').innerHTML = GROUPS.map((g) => `
-  <section class="group"><h2><span>$</span> ls ${esc(g.dir)}</h2>
-  ${WORK.filter((w) => w.g === g.id).map((w) => `<a class="row" href="${w.url}"><span class="name">${esc(w.name)}</span><span class="desc">${esc(w.desc)}</span><span class="tags">${esc(w.tags)}</span></a>`).join('')}
-  </section>`).join('')
-
-function rng(seed) { return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296) }
-const SOLID = '#@0MWg&%$8BNQ', MID = '|/\\=+*jy7', EDGE = ".:'`,-"
-
-/* wordmark: draw the word on a canvas, read it back cell by cell */
-function asciiWord(text, cols, seed, stretch) {
-  const cv = document.createElement('canvas')
-  const ctx = cv.getContext('2d', { willReadFrequently: true })
-  const font = '200px "Bungee", "Arial Black", Impact, sans-serif'
-  ctx.font = font
-  const W = Math.ceil(ctx.measureText(text).width) + 40, H = Math.ceil(230 * stretch)
-  cv.width = W; cv.height = H
-  ctx.setTransform(1, 0, 0, stretch, 0, 0) // ASCII cells are tall: stretch the letters so they keep their shape
-  ctx.font = font; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
-  ctx.fillText(text, W / 2, 115)
-  const px = ctx.getImageData(0, 0, W, H).data
-  const cw = W / cols, ch = cw / 0.6, rows = Math.floor(H / ch)
-  const r = rng(seed), pick = (s) => s[Math.floor(r() * s.length)]
-  const out = []
-  for (let y = 0; y < rows; y++) {
-    let line = ''
-    for (let x = 0; x < cols; x++) {
-      let sum = 0
-      for (let sy = 0; sy < 3; sy++) for (let sx = 0; sx < 3; sx++) {
-        sum += px[(Math.floor((y + (sy + 0.5) / 3) * ch) * W + Math.floor((x + (sx + 0.5) / 3) * cw)) * 4 + 3]
-      }
-      const cov = sum / 9 / 255
-      line += cov > 0.55 ? (r() < 0.07 ? ' ' : pick(SOLID)) : cov > 0.25 ? pick(MID) : cov > 0.06 ? pick(EDGE) : ' '
-    }
-    out.push(line)
-  }
-  while (out.length && !out[0].trim()) out.shift()
-  while (out.length && !out[out.length - 1].trim()) out.pop()
-  return out
-}
-
-/* owl: the logo image read back as text, brightness → character */
-function asciiImage(img, cols, seed) {
-  const rows = Math.round(cols * (img.naturalHeight / img.naturalWidth) * 0.6)
-  const cv = document.createElement('canvas'); cv.width = cols; cv.height = rows
-  const ctx = cv.getContext('2d', { willReadFrequently: true })
-  ctx.imageSmoothingQuality = 'high'
-  ctx.drawImage(img, 0, 0, cols, rows)
-  const px = ctx.getImageData(0, 0, cols, rows).data
-  const r = rng(seed), pick = (s) => s[Math.floor(r() * s.length)]
-  const out = []
-  for (let y = 0; y < rows; y++) {
-    let line = ''
-    for (let x = 0; x < cols; x++) {
-      const i = (y * cols + x) * 4
-      const v = ((0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]) / 255) * (px[i + 3] / 255)
-      line += v > 0.55 ? pick(SOLID) : v > 0.3 ? pick(MID) : v > 0.08 ? pick(EDGE) : ' '
-    }
-    out.push(line)
-  }
-  return out
-}
-
-/* now and then a burst of torn rows, as on a bad signal */
-const NOISE = '#@0M%&$/\\|=+*:.'
-function glitch(pre, base) {
-  const r = rng(7), still = base.join('\n')
-  let burst = 0, shown = ''
-  const show = (s) => { if (s !== shown) { pre.textContent = s; shown = s } }
-  show(still)
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  setInterval(() => {
-    if (document.hidden) return
-    if (burst <= 0) { show(still); if (r() < 0.035) burst = 4 + Math.floor(r() * 5); return }
-    burst--
-    const lines = base.slice()
-    for (let b = 0, n = 1 + Math.floor(r() * 2); b < n; b++) {
-      const at = Math.floor(r() * lines.length), len = 1 + Math.floor(r() * 3)
-      const off = Math.floor(r() * 14) - 7 || 3
-      for (let i = at; i < Math.min(lines.length, at + len); i++) {
-        let l = off > 0 ? ' '.repeat(off) + lines[i].slice(0, -off) : lines[i].slice(-off) + ' '.repeat(-off)
-        if (r() < 0.5) l = l.replace(/\S/g, (c) => (r() < 0.4 ? NOISE[Math.floor(r() * NOISE.length)] : c))
-        lines[i] = l
-      }
-    }
-    show(lines.join('\n'))
-  }, 70)
-}
-
-/* background: big, faint, partly blurred glyphs */
-const field = document.getElementById('field')
-function drawField() {
-  const dpr = Math.min(2, devicePixelRatio || 1), w = innerWidth, h = innerHeight
-  field.width = w * dpr; field.height = h * dpr
-  const ctx = field.getContext('2d')
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-  ctx.clearRect(0, 0, w, h)
-  const r = rng(11), glyphs = 'pNg0#MMM@&%j1?|dq9'
-  for (let i = 0, n = Math.round((w * h) / 14000); i < n; i++) {
-    const size = 40 + r() * 140
-    ctx.filter = r() < 0.5 ? `blur(${(1 + r() * 3).toFixed(1)}px)` : 'none'
-    ctx.font = `${size}px "JetBrains Mono", monospace`
-    ctx.fillStyle = `rgba(57,255,122,${(0.025 + r() * 0.05).toFixed(3)})`
-    let s = ''
-    for (let k = 0, m = 1 + Math.floor(r() * 4); k < m; k++) s += glyphs[Math.floor(r() * glyphs.length)]
-    ctx.fillText(s, r() * w - 40, r() * h + size / 2)
-  }
-  ctx.filter = 'none'
-}
-drawField()
-addEventListener('resize', drawField)
-
-Promise.race([
-  Promise.all([document.fonts.load('200px "Bungee"'), document.fonts.load('20px "JetBrains Mono"')]),
-  new Promise((ok) => setTimeout(ok, 2500)),
-]).catch(() => {}).then(() => {
-  glitch(document.querySelector('pre.word'), asciiWord('NETRUNNERS', 110, 3, 2.3))
-  const owl = new Image()
-  owl.onload = () => glitch(document.querySelector('pre.owl'), asciiImage(owl, 46, 13))
-  owl.src = 'assets/logo.png'
-  drawField()
-})
+	// 英語と日本語の切り替え。英語は HTML に書いてあるものを覚えておき、日本語はここから差し込む。
+	(function () {
+		const JA = {"t0": "全ての人に全能感を。", "t2": "制作物を見る", "t3": "フルスタック開発と AI コンサルティングの NetRunners です。C++ と C# でのゲーム制作から始まり、PHP・Laravel・Vue での Web サービス開発を経て、いまは業務ツールに AI を組み込んでいます。DB 設計、API、フロントエンド、サーバー運用まで一人で担当します。", "t5": "目的ベースの設計", "t6": "使用技術", "t7": "実務経験（年）", "t8": "// 経歴", "t9": "History", "t10": "ゲーム開発、フルスタックの Web サービス開発を経て、実際の業務に向けた AI コンサルティングへ。", "t11": "ゲーム開発", "t12": "ゲーム制作", "t13": "Unity と DxLib を使い、C・C++・C# でゲームを制作。チーム開発ではリードプログラマーとして、GitHub と UML で進行を管理しました。", "t14": "フルスタック開発", "t15": "音声 SNS の Web サービス", "t16": "PHP 8・Laravel・MySQL 8 で、DB テーブル設計、API 開発、サービスの実装を担当しました。", "t17": "Web サービスの開発・保守運用", "t18": "PHP・FuelPHP・Vue・MySQL で、DB 設計から API、画面までを一貫して担当。文字コードの変更、SSL 証明書やパッケージの更新、テストやログ確認といった地道な運用も行いました。", "t19": "2025.04 — 現在", "t20": "AI コンサルタント", "t21": "AI コンサルティング・社内向け AI サービス", "t22": "企画・研修・開発を通して、企業の業務に AI を取り入れる支援をしています。あわせて、オンプレミスの LLM（Ollama）と PHP 8・PostgreSQL 16 で、社内業務を改善する AI サービスを開発しています。", "t23": "// できること", "t24": "技術で世界を書き換える", "t25": "課題のヒアリングから本番運用、そしてセキュリティまで。戦略・設計・実装・運用をひと続きで担当します。", "t26": "フルスタック開発", "t27": "DB 設計、API、レスポンシブなフロントエンド、動かすサーバーまで、Web サービスを一貫してつくります。PHP・Laravel・TypeScript・Vue・MySQL・PostgreSQL・Docker・Cloudflare。", "t28": "AI コンサルティング", "t29": "ロードマップづくり、ワークショップ、伴走支援で、ChatGPT を試した段階から、AI が日々の業務に組み込まれた状態へ。", "t30": "AI ツール・エージェント", "t31": "AI 機能、エージェント、MCP サーバー。Ollama によるオンプレミスの LLM から Claude を使った自動化まで、安全に使うための仕組みも含めてつくります。", "t32": "業務システム", "t33": "請求書・契約・会計・給与などのバックオフィスを、小さな会社の実際の回り方に合わせてつくります。", "t34": "業務システム", "t35": "セッション保存", "t36": "開発ワークベンチ", "t37": "// 制作物", "t38": "Works", "t39": "業務システム一式から、コーディングエージェントを使いやすくする小さなツールまで、自分で設計してつくったものです。", "t40": "すべての制作物", "t41": "Orca プラグイン", "t42": "小さな会社向けのオールインワンのバックオフィス。プロジェクト、請求書、電子契約、経費、会計、給与、名刺、メールまでを、Cloudflare Worker 1本で動かしています。", "t43": "過去の AI エージェントのセッションやワークスペースを、IDE 風のタブから保存・検索・復元できます。保存データは zstd で圧縮しています。", "t44": "何十ものツールを1つのタブにまとめた開発ワークベンチ。どのツールもコマンドラインや MCP サーバーとしても使えます。", "t45": "作業のすぐ横のサイドバーで、AI エージェントが代わりにブラウザを操作してくれるチャットです。", "t46": "// お問い合わせ", "t47": "Contact", "t48": "ページの先頭へ ↑", "c1": "2025.04 — 2026.01", "c2": "AI アプリケーション開発", "c3": "社内業務改善の AI サービス", "c4": "社内業務を効率化する AI サービスを開発。DB 設計、API、画面、Ollama によるオンプレミス LLM の組み込みまでを、PHP 8・PostgreSQL 16 で担当しました。", "c5": "2026.02 — 現在", "c6": "AI コンサルタント", "c7": "さまざまな取引先への AI コンサルティング", "c8": "多くの取引先と、業務に AI を取り入れる取り組みを進めています。ロードマップづくりから、チームへの研修、日々使うツールの開発まで伴走します。", "s1": "セキュリティ診断", "s2": "Web サービスのペネトレーションテストや脆弱性診断、AI を使ったセキュリティ作業の自動化。Hack The Box で実践的に腕を磨いています。", "h1y": "2022.05 — 2022.10", "h1r": "ゲーム開発", "h1o": "スマホ向けパズルアクションゲーム", "h1t": "Unity / C# で、キャラクターを引っ張って弾く対戦ゲームのインベントリ機能と画面、キャラクターのステータス画面を実装。既存コードのリファクタリングやテストも担当しました。", "h2y": "2023.04 — 2023.06", "h2r": "フルスタック開発", "h2o": "ショートボイスで交流する音声 SNS", "h2t": "PHP・MySQL で、ユーザー認証 API、AWS S3 の署名付き URL による安全なファイル管理、各種データ取得 API とテーブルを設計・実装しました。", "h3y": "2023.06 — 2023.09", "h3r": "フルスタック開発", "h3o": "管理画面・API のリプレイス", "h3t": "PHP 5 で作られたシステムを PHP 8・Laravel へ全面移行。管理画面の全機能と API 全体を設計し直して実装し、テーブル設計やテストも行いました。", "h4y": "2023.09 — 2025.03", "h4r": "フルスタック開発", "h4o": "リアルタイム音声 SNS の開発・保守運用", "h4t": "FuelPHP でフロントからバックエンドまで新機能を設計・実装し、IDCF クラウドのサーバーも運用。DB の文字コード移行、全ユーザーデータの一括更新、負荷の原因調査と解決まで担当しました。", "h5y": "2025.04 — 2025.11", "h5r": "開発リーダー", "h5o": "社内文書のローカル RAG チャットボット", "h5t": "Ollama とベクトル DB を使った社内向けローカル RAG チャットボットを、開発リーダーとして構築。DB 設計、検索・応答 API、チャット画面までフルスタックで担当しました。", "h6y": "2025.12 — 2026.01", "h6r": "Web 開発・保守", "h6o": "企業サイト・CMS・WordPress", "h6t": "Claude Code を使った AI 駆動の開発で、企業サイトと CMS を構築。既存の WordPress サイトも引き継ぎ、なかったステージング環境を新しく用意しました。", "h7y": "2026.03 — 2026.05", "h7r": "フルスタック開発", "h7o": "SNS 運用の自動化ツール", "h7t": "各 SNS の公式 API で記事の作成から投稿までを自動化する Web アプリを開発。Stripe での決済も含め、DB・REST API・画面を Claude Code で実装しました。", "h8y": "2026.06 — 2026.08", "h8r": "開発リーダー", "h8o": "300名規模イベントの受付システム", "h8t": "有料セミナーの来場受付アプリを設計・開発し、当日の運用まで担当。QR 発行、チケット・会員の判定、二重受付の防止、リアルタイム集計を実装し、回線が不安定でも動くようにしました。", "h9y": "2026.02 — 現在", "h9r": "AI コンサルタント / FDE", "h9o": "複数の企業への生成 AI 導入支援", "h9t": "FDE（Forward Deployed Engineer）として顧客のチームに入り、業務の流れの整理、Claude Code での社内ツール開発、MCP での自動化、定例の AI コンサルティング、AI セミナーの登壇まで担当。SNS 運用の自動化ツールや、300名規模イベントの受付システムも開発しました。", "w1k": "セルフホスティング型 業務システム", "w1d": "会社の全部を管理する、セルフホスティング型の業務システム。プロジェクト、請求書、電子契約、経費、会計、給与、名刺、メールまでを扱います。", "w2k": "AI ガバナンス基盤", "w2d": "会社で使う AI・スキル・プラグインを組織で統一する基盤。すべてのリクエストを検査用のゲートウェイに通すので、コンプライアンスを守ったまま Claude Code を使えます。", "w3k": "Orca プラグイン", "w3d": "過去の AI エージェントのセッションやワークスペースを、IDE 風のタブから保存・検索・復元できます。保存データは zstd で圧縮しています。", "w4k": "Orca プラグイン", "w4d": "AI エージェントの作業環境 Orca 向けに作ったプラグイン。開発ワークベンチ、サイドバーの YouTube、何でも開けるビューア、コンテナ管理、Mac の負荷モニター、テーマ。", "w5k": "Orca プラグイン", "w5d": "作業のすぐ横のサイドバーで、AI エージェントが代わりにブラウザを操作してくれるチャットです。"};
+		const TITLE = { en: document.title, ja: 'NetRunners® — フルスタック開発・AI コンサルティング' };
+		const nodes = document.querySelectorAll('[data-i18n]');
+		nodes.forEach((el) => { el.dataset.en = el.innerHTML; });
+		const buttons = document.querySelectorAll('.lang-switch button');
+		function apply(lang) {
+			nodes.forEach((el) => { el.innerHTML = lang === 'ja' ? (JA[el.dataset.i18n] ?? el.dataset.en) : el.dataset.en; });
+			document.documentElement.lang = lang;
+			document.title = TITLE[lang];
+			buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+			try { localStorage.setItem('lang', lang); } catch (e) {}
+		}
+		let initial = '';
+		try { initial = localStorage.getItem('lang') || ''; } catch (e) {}
+		if (!initial) initial = (navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en';
+		const q = new URLSearchParams(location.search).get('lang');
+		if (q === 'ja' || q === 'en') initial = q;
+		buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.lang)));
+		apply(initial);
+	})();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+	// なめらかなスクロール。動きを減らす設定の人には使わない。
+	(function () {
+		if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+		(function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+		document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+			const id = a.getAttribute('href');
+			if (id === '#') { e.preventDefault(); lenis.scrollTo(0); return; }
+			const el = document.querySelector(id);
+			if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -20 }); }
+		}));
+	})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="assets/me-sample.js?v=3"></script>
+<script src="assets/hero-particles.js?v=4"></script>
 </body>
 </html>

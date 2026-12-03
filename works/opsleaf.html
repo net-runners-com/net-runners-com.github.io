@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>opsleaf — NetRunners®</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Urbanist:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css" />
+<script>
+	tailwind.config = { theme: { extend: {
+		colors: { brand: '#9a9a9a', ink: '#0b0b0b' },
+		fontFamily: { serif: ['"Playfair Display"', '"Noto Serif JP"', 'Georgia', 'serif'], sans: ['Urbanist', '"Noto Sans JP"', 'system-ui', 'sans-serif'] }
+	} } };
+</script>
+<style>
+	body { background: #0b0b0b; }
+	html[lang="en"] .l-ja, html[lang="ja"] .l-en { display: none; }
+	.lang-switch button[aria-pressed="true"] { background: #fff; color: #0b0b0b; }
+	[data-reveal] { opacity: 0; transform: translateY(32px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+	[data-reveal].is-in { opacity: 1; transform: none; }
+</style>
+</head>
+<body class="font-sans text-white antialiased">
+
+<header class="flex items-center justify-between px-6 md:px-12 pt-7 text-[15px]">
+	<a href="../index.html" class="font-medium">NetRunners®</a>
+	<div class="flex items-center gap-5">
+		<a href="../index.html#work" class="hidden sm:inline-flex items-center gap-2 font-light hover:opacity-70"><i class="fas fa-arrow-left text-[11px]"></i><span class="l-en">All works</span><span class="l-ja">制作物一覧</span></a>
+		<div class="lang-switch flex items-center gap-1 text-[13px] rounded-full border border-white/25 p-0.5" role="group" aria-label="Language">
+			<button type="button" data-lang="en" class="px-3 py-1 rounded-full">EN</button>
+			<button type="button" data-lang="ja" class="px-3 py-1 rounded-full">JA</button>
+		</div>
+	</div>
+</header>
+
+<main class="px-6 md:px-12">
+	<section class="pt-16 md:pt-24">
+		<p class="text-[13px] text-white/60 tracking-widest uppercase"><span class="l-en">Self-hosted Business System</span><span class="l-ja">セルフホスティング型 業務システム</span></p>
+		<h1 data-reveal class="mt-3 font-serif text-[64px] md:text-[150px] leading-[0.9]">opsleaf</h1>
+		<p data-reveal class="mt-8 text-[20px] md:text-[28px] leading-snug max-w-[900px]"><span class="l-en">A self-hosted system that manages everything in a company.</span><span class="l-ja">会社の全部を管理する、セルフホスティング型の業務システム。</span></p>
+		<dl class="mt-10 grid grid-cols-2 gap-6 max-w-[900px] text-[14px]">
+			<div><dt class="text-white/45 text-[12px] uppercase tracking-widest"><span class="l-en">Role</span><span class="l-ja">担当</span></dt><dd class="mt-1"><span class="l-en">Design, development &amp; operations</span><span class="l-ja">設計・開発・運用</span></dd></div>
+			<div><dt class="text-white/45 text-[12px] uppercase tracking-widest"><span class="l-en">Type</span><span class="l-ja">種類</span></dt><dd class="mt-1"><span class="l-en">Self-hosted Business System</span><span class="l-ja">セルフホスティング型 業務システム</span></dd></div>
+		</dl>
+		
+	</section>
+
+	<section data-reveal class="mt-16">
+		<div class="relative aspect-[4/3] md:aspect-[16/8] bg-[#141414] border border-white/10 overflow-hidden">
+			<div class="absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle,#fff_1px,transparent_1.5px)] [background-size:10px_10px]"></div>
+			<p class="absolute left-8 bottom-6 font-serif text-[64px] md:text-[110px] leading-none text-white/80">opsleaf</p>
+			<div class="relative h-full flex flex-col"><div class="flex items-center gap-1.5 px-3 h-8 bg-[#1c1c1c] border-b border-white/10 shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span><span class="w-2.5 h-2.5 rounded-full bg-white/20"></span></div><div class="flex-1 overflow-hidden"><img src="../assets/works/opsleaf.jpg" alt="opsleaf" onerror="this.remove()" class="relative w-full h-full object-cover object-top grayscale" /></div></div>
+		</div>
+	</section>
+
+	<section class="mt-20 md:mt-24">
+		<div class="flex items-end justify-between border-b border-white/15 pb-4">
+			<h2 class="font-serif text-[40px] md:text-[72px] leading-none"><span class="l-en">Features</span><span class="l-ja">機能</span></h2>
+			<p class="text-[13px] text-white/50">36 <span class="l-en">features</span><span class="l-ja">機能</span></p>
+		</div>
+		<div class="mt-8 grid gap-10 md:grid-cols-2 md:gap-x-12 md:gap-y-14"><div data-reveal class="border-t border-white/20 pt-5"><p class="flex items-baseline gap-3"><span class="text-white/40 text-[12px]">01</span><span class="font-serif text-[22px] md:text-[26px]"><span class="l-en">Accounting &amp; billing</span><span class="l-ja">会計・請求</span></span><span class="ml-auto text-[12px] text-white/40">8</span></p><ul class="mt-2"><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Quotes, sent and received</span><span class="l-ja">見積もり（送付・受領）</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Invoices with PDF and shareable links</span><span class="l-ja">請求書（PDF・共有リンク）</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Recurring invoices and recurring expenses</span><span class="l-ja">定期請求・定期経費</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Received invoices</span><span class="l-ja">受け取った請求書</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Income, expenses and payments</span><span class="l-ja">収入・経費・支払い</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Journal and chart of accounts</span><span class="l-ja">仕訳帳・勘定科目</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Accounting reports</span><span class="l-ja">会計レポート</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Revenue and profit by business line</span><span class="l-ja">事業ごとの売上・収支</span></li></ul></div><div data-reveal class="border-t border-white/20 pt-5"><p class="flex items-baseline gap-3"><span class="text-white/40 text-[12px]">02</span><span class="font-serif text-[22px] md:text-[26px]"><span class="l-en">Contracts &amp; documents</span><span class="l-ja">契約・書類</span></span><span class="ml-auto text-[12px] text-white/40">4</span></p><ul class="mt-2"><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">E-signature contracts with seals and per-signer fields</span><span class="l-ja">電子契約（印影・署名者ごとの入力欄）</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Contract templates and seal management</span><span class="l-ja">契約テンプレート・印影の管理</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Document templates and document library</span><span class="l-ja">書類テンプレート・ドキュメント管理</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Trade documents</span><span class="l-ja">取引書類</span></li></ul></div><div data-reveal class="border-t border-white/20 pt-5"><p class="flex items-baseline gap-3"><span class="text-white/40 text-[12px]">03</span><span class="font-serif text-[22px] md:text-[26px]"><span class="l-en">People</span><span class="l-ja">人事・労務</span></span><span class="ml-auto text-[12px] text-white/40">5</span></p><ul class="mt-2"><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Employee directory, invitations and roles</span><span class="l-ja">従業員・招待・権限</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Timesheets, time off and approvals</span><span class="l-ja">勤怠・休暇・承認</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Appointments and work locations</span><span class="l-ja">予定・勤務地</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Payroll</span><span class="l-ja">給与計算</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Recruiting: job posts, candidates and proposal templates</span><span class="l-ja">採用（求人・候補者・提案テンプレート）</span></li></ul></div><div data-reveal class="border-t border-white/20 pt-5"><p class="flex items-baseline gap-3"><span class="text-white/40 text-[12px]">04</span><span class="font-serif text-[22px] md:text-[26px]"><span class="l-en">Sales &amp; clients</span><span class="l-ja">営業・顧客</span></span><span class="ml-auto text-[12px] text-white/40">3</span></p><ul class="mt-2"><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Clients with company profiles</span><span class="l-ja">取引先（会社概要つき）</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Contacts</span><span class="l-ja">連絡先</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Sales pipelines and proposals</span><span class="l-ja">営業パイプライン・提案書</span></li></ul></div><div data-reveal class="border-t border-white/20 pt-5"><p class="flex items-baseline gap-3"><span class="text-white/40 text-[12px]">05</span><span class="font-serif text-[22px] md:text-[26px]"><span class="l-en">Organization &amp; projects</span><span class="l-ja">組織・プロジェクト</span></span><span class="ml-auto text-[12px] text-white/40">6</span></p><ul class="mt-2"><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Projects and tasks, per person and per team</span><span class="l-ja">プロジェクト・タスク（個人・チーム）</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Departments, teams, positions and employment types</span><span class="l-ja">部署・チーム・役職・雇用形態</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Equipment, inventory and vendors</span><span class="l-ja">備品・在庫・仕入先</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Goals and goal periods</span><span class="l-ja">目標・目標期間</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Announcements and company profile</span><span class="l-ja">お知らせ・会社情報</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Switching between multiple companies</span><span class="l-ja">複数の会社の切り替え</span></li></ul></div><div data-reveal class="border-t border-white/20 pt-5"><p class="flex items-baseline gap-3"><span class="text-white/40 text-[12px]">06</span><span class="font-serif text-[22px] md:text-[26px]"><span class="l-en">Travel &amp; expenses</span><span class="l-ja">交通費</span></span><span class="ml-auto text-[12px] text-white/40">2</span></p><ul class="mt-2"><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Travel expenses with saved routes</span><span class="l-ja">交通費（よく使う経路の保存）</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Suica history import</span><span class="l-ja">Suica の履歴取り込み</span></li></ul></div><div data-reveal class="border-t border-white/20 pt-5"><p class="flex items-baseline gap-3"><span class="text-white/40 text-[12px]">07</span><span class="font-serif text-[22px] md:text-[26px]"><span class="l-en">Communication</span><span class="l-ja">コミュニケーション</span></span><span class="ml-auto text-[12px] text-white/40">3</span></p><ul class="mt-2"><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Company mail</span><span class="l-ja">会社のメール</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Calendar with Google Calendar sync</span><span class="l-ja">カレンダー（Google カレンダー同期）</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Business cards with digital sharing</span><span class="l-ja">名刺（電子名刺として提示）</span></li></ul></div><div data-reveal class="border-t border-white/20 pt-5"><p class="flex items-baseline gap-3"><span class="text-white/40 text-[12px]">08</span><span class="font-serif text-[22px] md:text-[26px]"><span class="l-en">Platform</span><span class="l-ja">基盤</span></span><span class="ml-auto text-[12px] text-white/40">5</span></p><ul class="mt-2"><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Self-hosted: each company runs its own instance</span><span class="l-ja">セルフホスティング（会社ごとに自分の環境で動かす）</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Hash-chained audit log with daily RFC 3161 timestamps</span><span class="l-ja">監査ログ（ハッシュ連鎖・RFC 3161 タイムスタンプ）</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Google Drive integration</span><span class="l-ja">Google Drive 連携</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">MCP server and per-user API keys for AI agents</span><span class="l-ja">MCP サーバー・ユーザーごとの API 鍵（AI エージェントから操作）</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Postal-code address lookup</span><span class="l-ja">郵便番号からの住所入力</span></li></ul></div></div>
+	</section>
+
+	<a href="collectiveos.html" class="group mt-32 mb-16 block border-t border-white/15 pt-8">
+		<p class="text-[13px] text-white/50"><span class="l-en">Next project</span><span class="l-ja">次の制作物</span></p>
+		<p class="mt-2 font-serif text-[48px] md:text-[96px] leading-none flex items-center gap-6">CollectiveOS<i class="fas fa-arrow-right text-[28px] md:text-[40px] transition-transform group-hover:translate-x-2"></i></p>
+	</a>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+	(function () {
+		if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+		(function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+	})();
+</script>
+<script>
+	(function () {
+		const buttons = document.querySelectorAll('.lang-switch button');
+		function apply(lang) {
+			document.documentElement.lang = lang;
+			buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+			try { localStorage.setItem('lang', lang); } catch (e) {}
+		}
+		let lang = '';
+		try { lang = localStorage.getItem('lang') || ''; } catch (e) {}
+		if (!lang) lang = (navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en';
+		const q = new URLSearchParams(location.search).get('lang');
+		if (q === 'ja' || q === 'en') lang = q;
+		buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.lang)));
+		apply(lang);
+		const els = document.querySelectorAll('[data-reveal]');
+		const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+		els.forEach((el) => location.hash === '#still' ? el.classList.add('is-in') : io.observe(el));
+	})();
+</script>
+</body>
+</html>

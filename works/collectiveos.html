@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CollectiveOS — NetRunners®</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Urbanist:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css" />
+<script>
+	tailwind.config = { theme: { extend: {
+		colors: { brand: '#9a9a9a', ink: '#0b0b0b' },
+		fontFamily: { serif: ['"Playfair Display"', '"Noto Serif JP"', 'Georgia', 'serif'], sans: ['Urbanist', '"Noto Sans JP"', 'system-ui', 'sans-serif'] }
+	} } };
+</script>
+<style>
+	body { background: #0b0b0b; }
+	html[lang="en"] .l-ja, html[lang="ja"] .l-en { display: none; }
+	.lang-switch button[aria-pressed="true"] { background: #fff; color: #0b0b0b; }
+	[data-reveal] { opacity: 0; transform: translateY(32px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+	[data-reveal].is-in { opacity: 1; transform: none; }
+</style>
+</head>
+<body class="font-sans text-white antialiased">
+
+<header class="flex items-center justify-between px-6 md:px-12 pt-7 text-[15px]">
+	<a href="../index.html" class="font-medium">NetRunners®</a>
+	<div class="flex items-center gap-5">
+		<a href="../index.html#work" class="hidden sm:inline-flex items-center gap-2 font-light hover:opacity-70"><i class="fas fa-arrow-left text-[11px]"></i><span class="l-en">All works</span><span class="l-ja">制作物一覧</span></a>
+		<div class="lang-switch flex items-center gap-1 text-[13px] rounded-full border border-white/25 p-0.5" role="group" aria-label="Language">
+			<button type="button" data-lang="en" class="px-3 py-1 rounded-full">EN</button>
+			<button type="button" data-lang="ja" class="px-3 py-1 rounded-full">JA</button>
+		</div>
+	</div>
+</header>
+
+<main class="px-6 md:px-12">
+	<section class="pt-16 md:pt-24">
+		<p class="text-[13px] text-white/60 tracking-widest uppercase"><span class="l-en">AI Governance Platform</span><span class="l-ja">AI ガバナンス基盤</span></p>
+		<h1 data-reveal class="mt-3 font-serif text-[64px] md:text-[150px] leading-[0.9]">CollectiveOS</h1>
+		<p data-reveal class="mt-8 text-[20px] md:text-[28px] leading-snug max-w-[900px]"><span class="l-en">A compliance-first desktop environment that standardizes the AI, skills and plugins a whole company uses.</span><span class="l-ja">会社で使う AI・スキル・プラグインを組織で統一して管理する、コンプライアンス重視のデスクトップ環境。</span></p>
+		<dl class="mt-10 grid grid-cols-2 gap-6 max-w-[900px] text-[14px]">
+			<div><dt class="text-white/45 text-[12px] uppercase tracking-widest"><span class="l-en">Role</span><span class="l-ja">担当</span></dt><dd class="mt-1"><span class="l-en">Design &amp; development</span><span class="l-ja">設計・開発</span></dd></div>
+			<div><dt class="text-white/45 text-[12px] uppercase tracking-widest"><span class="l-en">Type</span><span class="l-ja">種類</span></dt><dd class="mt-1"><span class="l-en">AI Governance Platform</span><span class="l-ja">AI ガバナンス基盤</span></dd></div>
+		</dl>
+		
+	</section>
+
+	<section data-reveal class="mt-16">
+		<div class="relative aspect-[4/3] md:aspect-[16/8] bg-[#141414] border border-white/10 overflow-hidden">
+			<div class="absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle,#fff_1px,transparent_1.5px)] [background-size:10px_10px]"></div>
+			<p class="absolute left-8 bottom-6 font-serif text-[64px] md:text-[110px] leading-none text-white/80">CollectiveOS</p>
+			<img src="../assets/works/collectiveos.jpg" alt="CollectiveOS" onerror="this.remove()" class="relative w-full h-full object-cover object-top grayscale" />
+		</div>
+	</section>
+
+	<section class="mt-20 md:mt-24">
+		<div class="flex items-end justify-between border-b border-white/15 pb-4">
+			<h2 class="font-serif text-[40px] md:text-[72px] leading-none"><span class="l-en">Features</span><span class="l-ja">機能</span></h2>
+			<p class="text-[13px] text-white/50">20 <span class="l-en">features</span><span class="l-ja">機能</span></p>
+		</div>
+		<div class="mt-8 grid gap-10 md:grid-cols-2 md:gap-x-12 md:gap-y-14"><div data-reveal class="border-t border-white/20 pt-5"><p class="flex items-baseline gap-3"><span class="text-white/40 text-[12px]">01</span><span class="font-serif text-[22px] md:text-[26px]"><span class="l-en">Governance</span><span class="l-ja">統制</span></span><span class="ml-auto text-[12px] text-white/40">7</span></p><ul class="mt-2"><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Inspection gateway in front of Claude Code</span><span class="l-ja">Claude Code の通信を検査する関所</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Secret masking and image blocking</span><span class="l-ja">秘密情報のマスク・画像の拒否</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Fail-closed: requests stop when inspection fails</span><span class="l-ja">検査に失敗したら通さない（fail-closed）</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Hash-chained audit log and usage log</span><span class="l-ja">監査ログ（ハッシュ連鎖）・利用ログ</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Allow-lists for plugins, skills, MCP servers and Chrome extensions</span><span class="l-ja">プラグイン・スキル・MCP・Chrome 拡張の許可リスト</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Organization-wide settings users cannot switch off</span><span class="l-ja">組織が配る、外せない設定</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Admin console</span><span class="l-ja">管理コンソール</span></li></ul></div><div data-reveal class="border-t border-white/20 pt-5"><p class="flex items-baseline gap-3"><span class="text-white/40 text-[12px]">02</span><span class="font-serif text-[22px] md:text-[26px]"><span class="l-en">AI</span><span class="l-ja">AI</span></span><span class="ml-auto text-[12px] text-white/40">4</span></p><ul class="mt-2"><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">AI chat</span><span class="l-ja">AI チャット</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">RAG chat that answers from company documents</span><span class="l-ja">社内文書から答える AI チャット（RAG）</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Knowledge base and source management</span><span class="l-ja">ナレッジ・情報源の管理</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">MCP server</span><span class="l-ja">MCP サーバー</span></li></ul></div><div data-reveal class="border-t border-white/20 pt-5"><p class="flex items-baseline gap-3"><span class="text-white/40 text-[12px]">03</span><span class="font-serif text-[22px] md:text-[26px]"><span class="l-en">Workspace apps</span><span class="l-ja">業務アプリ</span></span><span class="ml-auto text-[12px] text-white/40">6</span></p><ul class="mt-2"><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Mail, calendar and drive</span><span class="l-ja">メール・カレンダー・ドライブ</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Documents and notes with real-time co-editing</span><span class="l-ja">ドキュメント・ノート（同時編集）</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Team chat and people directory</span><span class="l-ja">チャット・メンバー一覧</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Idea board, workflows and operations</span><span class="l-ja">アイデアボード・ワークフロー・運用</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Databases</span><span class="l-ja">データベース</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Social</span><span class="l-ja">ソーシャル</span></li></ul></div><div data-reveal class="border-t border-white/20 pt-5"><p class="flex items-baseline gap-3"><span class="text-white/40 text-[12px]">04</span><span class="font-serif text-[22px] md:text-[26px]"><span class="l-en">For builders</span><span class="l-ja">開発</span></span><span class="ml-auto text-[12px] text-white/40">3</span></p><ul class="mt-2"><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Internal app store: share apps built with Claude Code</span><span class="l-ja">社内アプリ（Claude Code で作ったアプリを共有）</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">A dedicated database for every app</span><span class="l-ja">アプリごとに専用のデータベース</span></li><li class="py-3 border-b border-white/10 text-[15px] md:text-[17px] leading-snug"><span class="l-en">Built-in browser and terminal</span><span class="l-ja">組み込みブラウザ・端末</span></li></ul></div></div>
+	</section>
+
+	<a href="plugins.html" class="group mt-32 mb-16 block border-t border-white/15 pt-8">
+		<p class="text-[13px] text-white/50"><span class="l-en">Next project</span><span class="l-ja">次の制作物</span></p>
+		<p class="mt-2 font-serif text-[48px] md:text-[96px] leading-none flex items-center gap-6">Plugins<i class="fas fa-arrow-right text-[28px] md:text-[40px] transition-transform group-hover:translate-x-2"></i></p>
+	</a>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+	(function () {
+		if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+		(function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+	})();
+</script>
+<script>
+	(function () {
+		const buttons = document.querySelectorAll('.lang-switch button');
+		function apply(lang) {
+			document.documentElement.lang = lang;
+			buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+			try { localStorage.setItem('lang', lang); } catch (e) {}
+		}
+		let lang = '';
+		try { lang = localStorage.getItem('lang') || ''; } catch (e) {}
+		if (!lang) lang = (navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en';
+		const q = new URLSearchParams(location.search).get('lang');
+		if (q === 'ja' || q === 'en') lang = q;
+		buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.lang)));
+		apply(lang);
+		const els = document.querySelectorAll('[data-reveal]');
+		const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+		els.forEach((el) => location.hash === '#still' ? el.classList.add('is-in') : io.observe(el));
+	})();
+</script>
+</body>
+</html>
